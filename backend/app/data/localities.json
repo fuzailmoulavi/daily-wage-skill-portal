@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Bhatkal Main Circle (Bus Stand)",
+    "zone": "Bhatkal Urban",
+    "latitude": 13.9850,
+    "longitude": 74.5560
+  },
+  {
+    "name": "Shamsuddin Circle",
+    "zone": "Bhatkal Urban",
+    "latitude": 13.9825,
+    "longitude": 74.5595
+  },
+  {
+    "name": "Nawayath Colony",
+    "zone": "Bhatkal Urban",
+    "latitude": 13.9910,
+    "longitude": 74.5515
+  },
+  {
+    "name": "Ranginkatte",
+    "zone": "Bhatkal Urban",
+    "latitude": 13.9720,
+    "longitude": 74.5680
+  },
+  {
+    "name": "Sagar Road (AITM / Konar)",
+    "zone": "Bhatkal East",
+    "latitude": 13.9890,
+    "longitude": 74.5810
+  },
+  {
+    "name": "Jali",
+    "zone": "Bhatkal Coast",
+    "latitude": 13.9680,
+    "longitude": 74.5390
+  },
+  {
+    "name": "Tenginagundi",
+    "zone": "Bhatkal Coast",
+    "latitude": 13.9540,
+    "longitude": 74.5530
+  },
+  {
+    "name": "Heble",
+    "zone": "Bhatkal North",
+    "latitude": 14.0060,
+    "longitude": 74.5440
+  },
+  {
+    "name": "Shirali",
+    "zone": "Bhatkal Taluk North",
+    "latitude": 14.0350,
+    "longitude": 74.5250
+  },
+  {
+    "name": "Murdeshwar",
+    "zone": "Bhatkal Taluk North",
+    "latitude": 14.0940,
+    "longitude": 74.4890
+  },
+  {
+    "name": "Kaikini",
+    "zone": "Highway North",
+    "latitude": 14.1280,
+    "longitude": 74.4780
+  },
+  {
+    "name": "Manki",
+    "zone": "Highway North",
+    "latitude": 14.1650,
+    "longitude": 74.4550
+  }
+]

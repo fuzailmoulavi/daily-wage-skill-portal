@@ -1,0 +1,167 @@
+{
+  "sectors": [
+    {
+      "slug": "construction",
+      "name": "Construction",
+      "icon_key": "hard-hat",
+      "description": "Masons, site helpers, painters, carpenters, and tile workers"
+    },
+    {
+      "slug": "home_services",
+      "name": "Home Services",
+      "icon_key": "wrench",
+      "description": "Electricians, plumbers, cleaners, and home fixture helpers"
+    },
+    {
+      "slug": "agriculture_logistics",
+      "name": "Agriculture & Logistics",
+      "icon_key": "truck",
+      "description": "Farm labourers, loaders, unloaders, and temporary helpers"
+    }
+  ],
+  "skills": [
+    {
+      "slug": "masonry",
+      "name": "Mason",
+      "short_label": "Brick & Plaster",
+      "sector": "construction",
+      "icon_key": "brick-wall",
+      "description": "Bricklaying, stone work, cement plastering, and compound walls",
+      "typical_wage_min": 800,
+      "typical_wage_max": 1100,
+      "related_slugs": ["construction_helper", "tile_fixing"]
+    },
+    {
+      "slug": "construction_helper",
+      "name": "Construction Helper",
+      "short_label": "Site Helper",
+      "sector": "construction",
+      "icon_key": "hammer",
+      "description": "Mortar mixing, carrying bricks/sand, curing, and mason assistance",
+      "typical_wage_min": 550,
+      "typical_wage_max": 750,
+      "related_slugs": ["masonry", "loading_unloading", "general_helper"]
+    },
+    {
+      "slug": "painting",
+      "name": "Painter",
+      "short_label": "Wall Paint",
+      "sector": "construction",
+      "icon_key": "paint-roller",
+      "description": "Interior and exterior wall painting, primer, and putty finishing",
+      "typical_wage_min": 700,
+      "typical_wage_max": 950,
+      "related_slugs": ["construction_helper"]
+    },
+    {
+      "slug": "carpentry",
+      "name": "Carpenter",
+      "short_label": "Woodwork",
+      "sector": "construction",
+      "icon_key": "ruler",
+      "description": "Door/window fitting, centering formwork, and wooden repairs",
+      "typical_wage_min": 800,
+      "typical_wage_max": 1100,
+      "related_slugs": ["construction_helper"]
+    },
+    {
+      "slug": "tile_fixing",
+      "name": "Tile & Flooring",
+      "short_label": "Tile Work",
+      "sector": "construction",
+      "icon_key": "grid",
+      "description": "Floor and bathroom tiling, granite laying, and grouting",
+      "typical_wage_min": 850,
+      "typical_wage_max": 1200,
+      "related_slugs": ["masonry", "construction_helper"]
+    },
+    {
+      "slug": "electrical",
+      "name": "Electrician",
+      "short_label": "Wiring & Fans",
+      "sector": "home_services",
+      "icon_key": "zap",
+      "description": "House wiring, switchboard repair, ceiling fans, and inverter lines",
+      "typical_wage_min": 750,
+      "typical_wage_max": 1050,
+      "related_slugs": ["appliance_repair"]
+    },
+    {
+      "slug": "plumbing",
+      "name": "Plumber",
+      "short_label": "Pipes & Taps",
+      "sector": "home_services",
+      "icon_key": "droplet",
+      "description": "Pipe fitting, tap replacement, tank connections, and leak repair",
+      "typical_wage_min": 750,
+      "typical_wage_max": 1000,
+      "related_slugs": ["appliance_repair", "masonry"]
+    },
+    {
+      "slug": "cleaning",
+      "name": "Cleaner",
+      "short_label": "Deep Cleaning",
+      "sector": "home_services",
+      "icon_key": "sparkles",
+      "description": "House, shop, office, and post-construction cleaning",
+      "typical_wage_min": 450,
+      "typical_wage_max": 650,
+      "related_slugs": ["general_helper", "gardening"]
+    },
+    {
+      "slug": "appliance_repair",
+      "name": "Fixture & Appliance Helper",
+      "short_label": "Home Install",
+      "sector": "home_services",
+      "icon_key": "settings",
+      "description": "Mounting ACs/geysers, water filter setup, and basic home fittings",
+      "typical_wage_min": 700,
+      "typical_wage_max": 950,
+      "related_slugs": ["electrical", "plumbing"]
+    },
+    {
+      "slug": "farm_labour",
+      "name": "Farm Labourer",
+      "short_label": "Farm Work",
+      "sector": "agriculture_logistics",
+      "icon_key": "sprout",
+      "description": "Planting, weeding, coconut/arecanut harvesting, and irrigation help",
+      "typical_wage_min": 500,
+      "typical_wage_max": 700,
+      "related_slugs": ["gardening", "general_helper"]
+    },
+    {
+      "slug": "loading_unloading",
+      "name": "Loader / Unloader",
+      "short_label": "Goods Loading",
+      "sector": "agriculture_logistics",
+      "icon_key": "package",
+      "description": "Tempo/truck loading, godown stacking, and shifting materials",
+      "typical_wage_min": 550,
+      "typical_wage_max": 800,
+      "related_slugs": ["general_helper", "construction_helper"]
+    },
+    {
+      "slug": "general_helper",
+      "name": "Temporary Helper",
+      "short_label": "General Help",
+      "sector": "agriculture_logistics",
+      "icon_key": "hand-helping",
+      "description": "Event setup, shop assistance, market help, and general manual tasks",
+      "typical_wage_min": 450,
+      "typical_wage_max": 650,
+      "related_slugs": ["loading_unloading", "cleaning", "construction_helper"]
+    },
+    {
+      "slug": "gardening",
+      "name": "Gardener & Clearing",
+      "short_label": "Yard & Trees",
+      "sector": "agriculture_logistics",
+      "icon_key": "trees",
+      "description": "Grass cutting, compound clearing, pruning, and garden upkeep",
+      "typical_wage_min": 500,
+      "typical_wage_max": 750,
+      "related_slugs": ["farm_labour", "cleaning"]
+    }
+  ]
+}

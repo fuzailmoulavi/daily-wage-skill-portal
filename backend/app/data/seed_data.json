@@ -1,0 +1,530 @@
+{
+  "workers": [
+    {
+      "key": "abdul_rahman",
+      "name": "Abdul Rahman",
+      "phone": "+91-90000-10001",
+      "locality": "Shamsuddin Circle",
+      "preferred_language": "en",
+      "is_verified": true,
+      "experience_years": 8.0,
+      "expected_daily_wage": 900,
+      "wage_negotiable": true,
+      "travel_radius_km": 10.0,
+      "availability_status": "available",
+      "shift_preference": "full_day",
+      "available_weekdays": ["mon", "tue", "wed", "thu", "fri", "sat"],
+      "completed_jobs_count": 14,
+      "avg_rating": 4.8,
+      "bio_note": "Experienced brick mason and plaster specialist with own trowel set.",
+      "skills": [
+        { "slug": "masonry", "is_primary": true, "years_in_skill": 8.0 },
+        { "slug": "tile_fixing", "is_primary": false, "years_in_skill": 3.0 },
+        { "slug": "construction_helper", "is_primary": false, "years_in_skill": 8.0 }
+      ]
+    },
+    {
+      "key": "ganesh_naik",
+      "name": "Ganesh Naik",
+      "phone": "+91-90000-10002",
+      "locality": "Ranginkatte",
+      "preferred_language": "en",
+      "is_verified": true,
+      "experience_years": 2.0,
+      "expected_daily_wage": 1150,
+      "wage_negotiable": false,
+      "travel_radius_km": 5.0,
+      "availability_status": "available",
+      "shift_preference": "afternoon",
+      "available_weekdays": ["mon", "wed", "fri"],
+      "completed_jobs_count": 3,
+      "avg_rating": 4.1,
+      "bio_note": "Site helper who also assists with basic block work in afternoons.",
+      "skills": [
+        { "slug": "construction_helper", "is_primary": true, "years_in_skill": 2.0 },
+        { "slug": "masonry", "is_primary": false, "years_in_skill": 1.0 }
+      ]
+    },
+    {
+      "key": "salim_sheikh",
+      "name": "Salim Sheikh",
+      "phone": "+91-90000-10003",
+      "locality": "Nawayath Colony",
+      "preferred_language": "en",
+      "is_verified": true,
+      "experience_years": 5.5,
+      "expected_daily_wage": 850,
+      "wage_negotiable": true,
+      "travel_radius_km": 12.0,
+      "availability_status": "available",
+      "shift_preference": "full_day",
+      "available_weekdays": ["mon", "tue", "wed", "thu", "fri", "sat"],
+      "completed_jobs_count": 9,
+      "avg_rating": 4.6,
+      "bio_note": "Interior/exterior wall painter and putty finisher.",
+      "skills": [
+        { "slug": "painting", "is_primary": true, "years_in_skill": 5.5 },
+        { "slug": "construction_helper", "is_primary": false, "years_in_skill": 4.0 }
+      ]
+    },
+    {
+      "key": "ramesh_achari",
+      "name": "Ramesh Achari",
+      "phone": "+91-90000-10004",
+      "locality": "Bhatkal Main Circle (Bus Stand)",
+      "preferred_language": "en",
+      "is_verified": true,
+      "experience_years": 10.0,
+      "expected_daily_wage": 950,
+      "wage_negotiable": true,
+      "travel_radius_km": 15.0,
+      "availability_status": "available",
+      "shift_preference": "full_day",
+      "available_weekdays": ["mon", "tue", "wed", "thu", "fri", "sat"],
+      "completed_jobs_count": 18,
+      "avg_rating": 4.9,
+      "bio_note": "Door frame fitting, centering woodwork, and household wooden repair.",
+      "skills": [
+        { "slug": "carpentry", "is_primary": true, "years_in_skill": 10.0 },
+        { "slug": "construction_helper", "is_primary": false, "years_in_skill": 5.0 }
+      ]
+    },
+    {
+      "key": "irfan_mulla",
+      "name": "Irfan Mulla",
+      "phone": "+91-90000-10005",
+      "locality": "Jali",
+      "preferred_language": "en",
+      "is_verified": true,
+      "experience_years": 6.0,
+      "expected_daily_wage": 850,
+      "wage_negotiable": true,
+      "travel_radius_km": 12.0,
+      "availability_status": "available",
+      "shift_preference": "flexible",
+      "available_weekdays": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+      "completed_jobs_count": 11,
+      "avg_rating": 4.7,
+      "bio_note": "House wiring, inverter backup connection, fan & switch repair.",
+      "skills": [
+        { "slug": "electrical", "is_primary": true, "years_in_skill": 6.0 },
+        { "slug": "appliance_repair", "is_primary": false, "years_in_skill": 3.0 }
+      ]
+    },
+    {
+      "key": "manjunath_mogera",
+      "name": "Manjunath Mogera",
+      "phone": "+91-90000-10006",
+      "locality": "Tenginagundi",
+      "preferred_language": "en",
+      "is_verified": true,
+      "experience_years": 4.5,
+      "expected_daily_wage": 800,
+      "wage_negotiable": true,
+      "travel_radius_km": 10.0,
+      "availability_status": "available",
+      "shift_preference": "full_day",
+      "available_weekdays": ["mon", "tue", "wed", "thu", "fri", "sat"],
+      "completed_jobs_count": 7,
+      "avg_rating": 4.5,
+      "bio_note": "PVC pipe fitting, water tank lines, and bathroom leak fixes.",
+      "skills": [
+        { "slug": "plumbing", "is_primary": true, "years_in_skill": 4.5 },
+        { "slug": "appliance_repair", "is_primary": false, "years_in_skill": 2.0 }
+      ]
+    },
+    {
+      "key": "lakshmi_devadiga",
+      "name": "Lakshmi Devadiga",
+      "phone": "+91-90000-10007",
+      "locality": "Sagar Road (AITM / Konar)",
+      "preferred_language": "en",
+      "is_verified": true,
+      "experience_years": 4.0,
+      "expected_daily_wage": 550,
+      "wage_negotiable": true,
+      "travel_radius_km": 8.0,
+      "availability_status": "available",
+      "shift_preference": "morning",
+      "available_weekdays": ["mon", "tue", "wed", "thu", "fri", "sat"],
+      "completed_jobs_count": 12,
+      "avg_rating": 4.8,
+      "bio_note": "Residential deep cleaning, post-renovation cleanup, and kitchen upkeep.",
+      "skills": [
+        { "slug": "cleaning", "is_primary": true, "years_in_skill": 4.0 },
+        { "slug": "general_helper", "is_primary": false, "years_in_skill": 3.0 }
+      ]
+    },
+    {
+      "key": "suresh_gond",
+      "name": "Suresh Gond",
+      "phone": "+91-90000-10008",
+      "locality": "Shirali",
+      "preferred_language": "en",
+      "is_verified": false,
+      "experience_years": 7.0,
+      "expected_daily_wage": 600,
+      "wage_negotiable": true,
+      "travel_radius_km": 15.0,
+      "availability_status": "available",
+      "shift_preference": "full_day",
+      "available_weekdays": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+      "completed_jobs_count": 10,
+      "avg_rating": 4.6,
+      "bio_note": "Arecanut and coconut plantation work, grass clearing, and pruning.",
+      "skills": [
+        { "slug": "farm_labour", "is_primary": true, "years_in_skill": 7.0 },
+        { "slug": "gardening", "is_primary": false, "years_in_skill": 5.0 }
+      ]
+    },
+    {
+      "key": "bilal_kazia",
+      "name": "Bilal Kazia",
+      "phone": "+91-90000-10009",
+      "locality": "Heble",
+      "preferred_language": "en",
+      "is_verified": true,
+      "experience_years": 3.5,
+      "expected_daily_wage": 650,
+      "wage_negotiable": true,
+      "travel_radius_km": 12.0,
+      "availability_status": "available",
+      "shift_preference": "flexible",
+      "available_weekdays": ["mon", "tue", "wed", "thu", "fri", "sat"],
+      "completed_jobs_count": 6,
+      "avg_rating": 4.4,
+      "bio_note": "Tempo loading/unloading, godown stacking, and cement bag shifting.",
+      "skills": [
+        { "slug": "loading_unloading", "is_primary": true, "years_in_skill": 3.5 },
+        { "slug": "construction_helper", "is_primary": false, "years_in_skill": 2.5 },
+        { "slug": "general_helper", "is_primary": false, "years_in_skill": 3.0 }
+      ]
+    },
+    {
+      "key": "imran_khan_distant",
+      "name": "Imran Khan",
+      "phone": "+91-90000-10010",
+      "locality": "Murdeshwar",
+      "preferred_language": "en",
+      "is_verified": true,
+      "experience_years": 9.0,
+      "expected_daily_wage": 900,
+      "wage_negotiable": false,
+      "travel_radius_km": 6.0,
+      "availability_status": "available",
+      "shift_preference": "full_day",
+      "available_weekdays": ["mon", "tue", "wed", "thu", "fri"],
+      "completed_jobs_count": 15,
+      "avg_rating": 4.7,
+      "bio_note": "Mason available only near Murdeshwar (6 km travel limit).",
+      "skills": [
+        { "slug": "masonry", "is_primary": true, "years_in_skill": 9.0 }
+      ]
+    },
+    {
+      "key": "raju_busy",
+      "name": "Raju Pujari",
+      "phone": "+91-90000-10011",
+      "locality": "Bhatkal Main Circle (Bus Stand)",
+      "preferred_language": "en",
+      "is_verified": false,
+      "experience_years": 5.0,
+      "expected_daily_wage": 800,
+      "wage_negotiable": true,
+      "travel_radius_km": 10.0,
+      "availability_status": "busy",
+      "shift_preference": "full_day",
+      "available_weekdays": ["mon", "tue", "wed", "thu", "fri"],
+      "completed_jobs_count": 4,
+      "avg_rating": 4.2,
+      "bio_note": "Currently booked on a weekly site contract.",
+      "skills": [
+        { "slug": "masonry", "is_primary": true, "years_in_skill": 5.0 },
+        { "slug": "painting", "is_primary": false, "years_in_skill": 2.0 }
+      ]
+    },
+    {
+      "key": "santosh_moger",
+      "name": "Santosh Moger",
+      "phone": "+91-90000-10012",
+      "locality": "Nawayath Colony",
+      "preferred_language": "en",
+      "is_verified": true,
+      "experience_years": 4.5,
+      "expected_daily_wage": 650,
+      "wage_negotiable": true,
+      "travel_radius_km": 10.0,
+      "availability_status": "available",
+      "shift_preference": "full_day",
+      "available_weekdays": ["mon", "tue", "wed", "thu", "fri", "sat"],
+      "completed_jobs_count": 8,
+      "avg_rating": 4.6,
+      "bio_note": "Reliable construction helper experienced in cement mixing, curing, and block shifting.",
+      "skills": [
+        { "slug": "construction_helper", "is_primary": true, "years_in_skill": 4.5 },
+        { "slug": "loading_unloading", "is_primary": false, "years_in_skill": 3.0 }
+      ]
+    }
+  ],
+  "employers": [
+    {
+      "key": "kareem_constructions",
+      "name": "Kareem Siddiqui",
+      "phone": "+91-90000-20001",
+      "locality": "Ranginkatte",
+      "preferred_language": "en",
+      "is_verified": true,
+      "employer_type": "contractor",
+      "organization_name": "Kareem Civil Works",
+      "avg_rating": 4.7
+    },
+    {
+      "key": "sharma_household",
+      "name": "Prakash Prabhu",
+      "phone": "+91-90000-20002",
+      "locality": "Sagar Road (AITM / Konar)",
+      "preferred_language": "en",
+      "is_verified": true,
+      "employer_type": "household",
+      "organization_name": "Prabhu Residence",
+      "avg_rating": 4.9
+    },
+    {
+      "key": "bhatkal_traders",
+      "name": "Nisar Ahmed",
+      "phone": "+91-90000-20003",
+      "locality": "Bhatkal Main Circle (Bus Stand)",
+      "preferred_language": "en",
+      "is_verified": true,
+      "employer_type": "business",
+      "organization_name": "Coastal Hardware & Godown",
+      "avg_rating": 4.6
+    },
+    {
+      "key": "heble_farm",
+      "name": "Mohan Hegde",
+      "phone": "+91-90000-20004",
+      "locality": "Heble",
+      "preferred_language": "en",
+      "is_verified": true,
+      "employer_type": "farm",
+      "organization_name": "Hegde Areca Plantation",
+      "avg_rating": 4.8
+    }
+  ],
+  "jobs": [
+    {
+      "key": "job_compound_wall",
+      "employer_key": "kareem_constructions",
+      "title": "Compound Wall Masonry & Plastering",
+      "sector": "construction",
+      "description": "Need an experienced mason for a 40ft laterite brick compound wall and exterior cement plastering.",
+      "daily_wage": 950,
+      "wage_negotiable": true,
+      "work_date": "2026-12-14",
+      "duration_days": 3,
+      "shift": "full_day",
+      "start_time": "08:00",
+      "hours_per_day": 8.0,
+      "workers_needed": 1,
+      "locality": "Ranginkatte",
+      "status": "open",
+      "skills": [
+        { "slug": "masonry", "is_mandatory": true },
+        { "slug": "construction_helper", "is_mandatory": false }
+      ]
+    },
+    {
+      "key": "job_site_helper",
+      "employer_key": "kareem_constructions",
+      "title": "Construction Site Mortar & Material Helper",
+      "sector": "construction",
+      "description": "Assist masons with sand sieving, cement mixing, and carrying blocks on ground floor site.",
+      "daily_wage": 680,
+      "wage_negotiable": false,
+      "work_date": "2026-12-15",
+      "duration_days": 2,
+      "shift": "full_day",
+      "start_time": "08:30",
+      "hours_per_day": 8.0,
+      "workers_needed": 2,
+      "locality": "Shamsuddin Circle",
+      "status": "open",
+      "skills": [
+        { "slug": "construction_helper", "is_mandatory": true }
+      ]
+    },
+    {
+      "key": "job_home_wiring",
+      "employer_key": "sharma_household",
+      "title": "Ceiling Fan & Inverter Wiring Check",
+      "sector": "home_services",
+      "description": "Install 2 ceiling fans, check living room switchboard, and connect inverter backup point.",
+      "daily_wage": 900,
+      "wage_negotiable": true,
+      "work_date": "2026-12-14",
+      "duration_days": 1,
+      "shift": "morning",
+      "start_time": "09:00",
+      "hours_per_day": 5.0,
+      "workers_needed": 1,
+      "locality": "Sagar Road (AITM / Konar)",
+      "status": "open",
+      "skills": [
+        { "slug": "electrical", "is_mandatory": true },
+        { "slug": "appliance_repair", "is_mandatory": false }
+      ]
+    },
+    {
+      "key": "job_deep_clean",
+      "employer_key": "sharma_household",
+      "title": "Post-Painting House Deep Cleaning",
+      "sector": "home_services",
+      "description": "Clean 2BHK floors, windows, and kitchen shelves after wall painting work.",
+      "daily_wage": 600,
+      "wage_negotiable": false,
+      "work_date": "2026-12-16",
+      "duration_days": 1,
+      "shift": "morning",
+      "start_time": "08:30",
+      "hours_per_day": 6.0,
+      "workers_needed": 1,
+      "locality": "Sagar Road (AITM / Konar)",
+      "status": "open",
+      "skills": [
+        { "slug": "cleaning", "is_mandatory": true }
+      ]
+    },
+    {
+      "key": "job_godown_unload",
+      "employer_key": "bhatkal_traders",
+      "title": "Hardware Godown Unloading & Stacking",
+      "sector": "agriculture_logistics",
+      "description": "Unload tile boxes and cement bags from morning delivery truck and stack neatly.",
+      "daily_wage": 700,
+      "wage_negotiable": true,
+      "work_date": "2026-12-15",
+      "duration_days": 1,
+      "shift": "morning",
+      "start_time": "07:30",
+      "hours_per_day": 6.0,
+      "workers_needed": 2,
+      "locality": "Bhatkal Main Circle (Bus Stand)",
+      "status": "open",
+      "skills": [
+        { "slug": "loading_unloading", "is_mandatory": true },
+        { "slug": "general_helper", "is_mandatory": false }
+      ]
+    },
+    {
+      "key": "job_areca_farm",
+      "employer_key": "heble_farm",
+      "title": "Areca Plantation Clearing & Harvest Help",
+      "sector": "agriculture_logistics",
+      "description": "Clear dry fronds, weed irrigation channels, and gather harvested bunches.",
+      "daily_wage": 650,
+      "wage_negotiable": false,
+      "work_date": "2026-12-17",
+      "duration_days": 2,
+      "shift": "full_day",
+      "start_time": "07:30",
+      "hours_per_day": 7.5,
+      "workers_needed": 2,
+      "locality": "Heble",
+      "status": "open",
+      "skills": [
+        { "slug": "farm_labour", "is_mandatory": true },
+        { "slug": "gardening", "is_mandatory": false }
+      ]
+    },
+    {
+      "key": "job_bathroom_plumbing_done",
+      "employer_key": "sharma_household",
+      "title": "Bathroom Tap & Tank Pipe Replacement",
+      "sector": "home_services",
+      "description": "Replaced leaking overhead tank valve and two bathroom taps.",
+      "daily_wage": 850,
+      "wage_negotiable": false,
+      "work_date": "2026-12-05",
+      "duration_days": 1,
+      "shift": "full_day",
+      "start_time": "09:00",
+      "hours_per_day": 6.0,
+      "workers_needed": 1,
+      "locality": "Sagar Road (AITM / Konar)",
+      "status": "completed",
+      "skills": [
+        { "slug": "plumbing", "is_mandatory": true }
+      ]
+    }
+  ],
+  "engagements": [
+    {
+      "job_key": "job_compound_wall",
+      "worker_key": "abdul_rahman",
+      "initiated_by": "employer",
+      "status": "pending",
+      "proposed_wage": 950,
+      "contact_shared": false,
+      "message": "Your masonry experience near Shamsuddin Circle matches our Ranginkatte wall project."
+    },
+    {
+      "job_key": "job_godown_unload",
+      "worker_key": "bilal_kazia",
+      "initiated_by": "worker",
+      "status": "accepted",
+      "proposed_wage": 700,
+      "contact_shared": true,
+      "message": "Available at 7:30 AM, have done tile box stacking before."
+    },
+    {
+      "job_key": "job_bathroom_plumbing_done",
+      "worker_key": "manjunath_mogera",
+      "initiated_by": "worker",
+      "status": "completed",
+      "proposed_wage": 850,
+      "contact_shared": true,
+      "message": "Completed pipe and valve work on schedule.",
+      "worker_rating": 5,
+      "employer_rating": 5
+    }
+  ],
+  "evaluation_cases": [
+    {
+      "name": "Ranginkatte Compound Wall Masonry",
+      "job_key": "job_compound_wall",
+      "expected_top_worker": "abdul_rahman",
+      "expected_excluded_workers": ["imran_khan_distant", "raju_busy"],
+      "notes": "Distance-only baseline puts Ganesh Naik (0 km, secondary masonry, afternoon-only, wage mismatch INR 1150 non-negotiable) above Abdul Rahman (2.1 km, primary masonry 8 yrs, full day, INR 900). Weighted engine fixes this."
+    },
+    {
+      "name": "Shamsuddin Circle Construction Helper",
+      "job_key": "job_site_helper",
+      "expected_top_worker": "santosh_moger",
+      "expected_relevant_workers": ["santosh_moger", "abdul_rahman", "salim_sheikh"],
+      "expected_excluded_workers": ["ganesh_naik", "bilal_kazia"],
+      "notes": "Santosh Moger is primary construction_helper with wage fit (INR 650 <= 680). Ganesh Naik is unavailable on Tuesday and Bilal Kazia already has an accepted booking on 2026-12-15."
+    },
+    {
+      "name": "Sagar Road Home Electrical Check",
+      "job_key": "job_home_wiring",
+      "expected_top_worker": "irfan_mulla",
+      "expected_relevant_workers": ["irfan_mulla"],
+      "notes": "Strict mandatory electrical + appliance repair bonus prioritizes Irfan Mulla."
+    },
+    {
+      "name": "Sagar Road Deep Cleaning",
+      "job_key": "job_deep_clean",
+      "expected_top_worker": "lakshmi_devadiga",
+      "expected_relevant_workers": ["lakshmi_devadiga"],
+      "notes": "Morning shift alignment + local Sagar Road proximity + exact cleaning skill."
+    },
+    {
+      "name": "Heble Areca Plantation Work",
+      "job_key": "job_areca_farm",
+      "expected_top_worker": "suresh_gond",
+      "expected_relevant_workers": ["suresh_gond"],
+      "notes": "Suresh Gond from Shirali (4 km from Heble, 15 km radius) satisfies mandatory farm_labour and optional gardening."
+    }
+  ]
+}
