@@ -180,7 +180,7 @@ export default function App() {
               <HardHat size={20} />
             </div>
             <div>
-              <h1>KaamSetu</h1>
+              <h1>Local Worker</h1>
               <span className="brand-sub">Bhatkal Daily-Wage Skill Portal</span>
             </div>
           </div>

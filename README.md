@@ -4,7 +4,7 @@
 > **Team:** Maviz Ruknuddin (`2AB25CI054`), Mohammed Fuzail (`2AB25CI062`), Maaiz Kattingeri (`2AB25CI049`), Raif Quazi (`2AB25CI064`), Suhaim Abdul Samad (`2AB25CI086`)  
 > **Guide:** Mr. Chinmay, Lecturer
 
-A local-first, mobile-friendly web portal (**KaamSetu**) connecting daily-wage workers and local employers (contractors, households, farms, businesses) through structured skills, approximate locality matching, availability, wage compatibility, and explainable recommendations.
+A local-first, mobile-friendly web portal (**Local Worker**) connecting daily-wage workers and local employers (contractors, households, farms, businesses) through structured skills, approximate locality matching, availability, wage compatibility, and explainable recommendations.
 
 ---
 
