@@ -20,8 +20,8 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(
     title=settings.app_name,
-    version="0.2.0",
-    description="Local-first skill-matching portal API for daily-wage workers and employers.",
+    version="0.3.0",
+    description="Multi-role local employment marketplace API (Worker, Employer, Client, Professional).",
     lifespan=lifespan,
 )
 

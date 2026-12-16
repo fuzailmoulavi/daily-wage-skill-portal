@@ -163,5 +163,57 @@
       "typical_wage_max": 750,
       "related_slugs": ["farm_labour", "cleaning"]
     }
+  ],
+  "professional_specializations": [
+    {
+      "slug": "architect",
+      "name": "Architect",
+      "icon_key": "compass",
+      "description": "Building floor plans, elevations, municipal sanctions, and site supervision",
+      "related_slugs": ["interior_designer", "civil_engineer"]
+    },
+    {
+      "slug": "civil_engineer",
+      "name": "Civil Engineer",
+      "icon_key": "hard-hat",
+      "description": "BOQ estimation, foundation execution, site quality control, and project management",
+      "related_slugs": ["structural_engineer", "contractor"]
+    },
+    {
+      "slug": "structural_engineer",
+      "name": "Structural Engineer",
+      "icon_key": "ruler",
+      "description": "RCC design, load calculation, structural stability audits, and retrofitting",
+      "related_slugs": ["civil_engineer"]
+    },
+    {
+      "slug": "contractor",
+      "name": "Licensed Civil Contractor",
+      "icon_key": "brick-wall",
+      "description": "Turnkey residential & commercial execution, labor teams, and material management",
+      "related_slugs": ["civil_engineer"]
+    },
+    {
+      "slug": "interior_designer",
+      "name": "Interior & Space Designer",
+      "icon_key": "paint-roller",
+      "description": "Modular layouts, lighting, false ceiling, and commercial interiors",
+      "related_slugs": ["architect"]
+    }
+  ],
+  "standard_qualifications": [
+    "B.Arch",
+    "M.Arch",
+    "B.E. Civil",
+    "M.Tech Structural",
+    "Diploma Civil",
+    "B.Des Interior"
+  ],
+  "standard_licenses": [
+    "COA Registered",
+    "Licensed Structural Engineer",
+    "Municipal Building Engineer",
+    "PWD Class-I Contractor",
+    "GST Registered Contractor"
   ]
 }

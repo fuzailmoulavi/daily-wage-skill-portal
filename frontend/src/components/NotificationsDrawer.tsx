@@ -1,17 +1,22 @@
 import { Bell, CheckCheck, X } from "lucide-react";
+import type { NotificationItem } from "../types";
 
-/**
- * Slide-over modal displaying notifications for the active Worker or Employer.
- */
+interface Props {
+  isOpen: boolean;
+  onClose: () => void;
+  notifications: NotificationItem[];
+  onMarkRead: (id: number) => void;
+  onMarkAllRead: () => void;
+}
+
 export function NotificationsDrawer({
   isOpen,
   onClose,
   notifications,
   onMarkRead,
   onMarkAllRead,
-}) {
+}: Props) {
   if (!isOpen) return null;
-
   const unreadCount = notifications.filter((n) => !n.is_read).length;
 
   return (
@@ -35,7 +40,7 @@ export function NotificationsDrawer({
         </div>
 
         {notifications.length === 0 ? (
-          <p className="empty-text">No notifications yet for this profile.</p>
+          <p className="empty-text">No notifications yet for this account.</p>
         ) : (
           <div className="notif-list">
             {notifications.map((item) => (

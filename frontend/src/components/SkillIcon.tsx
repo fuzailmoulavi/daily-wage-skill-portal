@@ -1,5 +1,6 @@
 import {
   BrickWall,
+  Compass,
   Droplet,
   Grid2x2,
   Hammer,
@@ -21,6 +22,7 @@ const ICON_MAP = {
   "hard-hat": HardHat,
   wrench: Wrench,
   truck: Truck,
+  compass: Compass,
   "brick-wall": BrickWall,
   hammer: Hammer,
   "paint-roller": PaintRoller,
@@ -36,10 +38,14 @@ const ICON_MAP = {
   trees: Trees,
 };
 
-/**
- * Renders a crisp Lucide icon for any skill or sector taxonomy icon_key.
- */
-export function SkillIcon({ iconKey, size = 18, className = "" }) {
-  const IconComponent = ICON_MAP[iconKey] || Wrench;
+interface Props {
+  iconKey: string;
+  size?: number;
+  className?: string;
+}
+
+export function SkillIcon({ iconKey, size = 18, className = "" }: Props) {
+  const IconComponent =
+    ICON_MAP[iconKey as keyof typeof ICON_MAP] || Wrench;
   return <IconComponent size={size} className={className} aria-hidden="true" />;
 }

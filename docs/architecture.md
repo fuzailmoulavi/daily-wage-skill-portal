@@ -1,73 +1,49 @@
-# System Architecture & Matching Specification
+# System Architecture & Dual Matching Specification
 
-## 1. Design Principles
+## 1. Multi-Role Marketplace Scope (4 Roles)
 
-1. **Extreme Simplicity & Low-Literacy Accessibility**
-   - Icon-driven menus and card layouts highlighting **Pay (INR/day)**, **Location (locality + km)**, **Work Date & Hours**, and **Skill Badges** with minimal text density.
-2. **Privacy & Fairness by Default**
-   - Matching uses **approximate locality centroids** (e.g., Bhatkal Main Circle, Shamsuddin Circle, Ranginkatte), never exact street/home addresses.
-   - Worker and employer phone numbers remain masked until an application or invitation is **accepted** (consent-based contact sharing).
-   - Matching excludes sensitive personal traits (caste, religion, gender, age) and bases recommendations strictly on skills, distance, availability, experience, and wage compatibility.
-3. **Explainable Matching First**
-   - Every recommendation shows a transparent score breakdown and plain-English reasons rather than an opaque percentage.
+A single modular platform connects four distinct role experiences while keeping credentials and permissions strictly isolated per account:
 
----
-
-## 2. End-to-End System Workflow
-
-```mermaid
-flowchart LR
-    A["01 Register / Switch Role\n(Worker or Employer)"] --> B["02 Add Details\n(Skills, Wage, Radius / Job Needs)"]
-    B --> C["03 Filter\n(Mandatory Eligibility Checks)"]
-    C --> D["04 Rank\n(Weighted Match Score)"]
-    D --> E["05 Notify\n(Job Suggestions / Invites)"]
-    E --> F["06 Respond\n(Apply / Accept / Decline)"]
-    F --> G["Track Status\npending -> accepted / declined -> completed"]
-```
-
-### Dual Discovery Modes
-- **Workers browse & apply:** Workers see open jobs ranked by match score, apply with optional wage proposal, or accept/decline employer invitations.
-- **Employers search & invite:** Employers post jobs, inspect ranked eligible workers with score breakdowns, send direct invitations, and respond to incoming worker applications.
+| Role | Primary Capabilities |
+| --- | --- |
+| **Worker** | Discover ranked daily jobs, apply (with offline queue support), manage availability/skills, submit verification docs, review employers |
+| **Employer** | Post daily jobs (auto-saved drafts), customize ranking weights, inspect ranked eligible workers, invite/hire, review workers |
+| **Client / Project Owner** | Create multi-week projects with mandatory degrees/licenses, customize client weights, compare ranked professionals, hire & track teams |
+| **Professional** | Manage qualifications, licenses, verification docs, & portfolio items; discover matching projects; submit proposals & deliver |
 
 ---
 
-## 3. Three-Stage Matching Engine Specification
+## 2. Security, RBAC & Privacy Controls
 
-### Step 1: Hard Eligibility Filtering
-A worker-job pair is **excluded** (or separated into an "Ineligible / Missing Requirements" diagnostic bucket) if any mandatory requirement fails:
-1. **Mandatory Skill Check:** Worker possesses all skills marked `is_mandatory = true` on the job (or exact match when only one primary skill is required).
-2. **Proximity / Travel Radius Check:** Distance between worker's approximate `locality` and job's `locality` is `<= worker.travel_radius_km`.
-3. **Date & Availability Check:** Worker `availability_status == 'available'` and the worker is available on the job's `work_date` (matching weekday/availability window and not already committed to an overlapping `accepted` job on that date).
-
-### Step 2: Weighted Ranking Score
-Eligible candidates (and jobs) are scored on a `[0.0, 1.0]` scale (displayed as `0–100%`):
-
-$$\text{Match Score} = 0.35 S + 0.25 L + 0.20 A + 0.10 E + 0.10 W$$
-
-| Factor | Weight | How It Is Computed (`0.0` to `1.0`) |
-| --- | --- | --- |
-| **S — Skill Fit** | `0.35` | Exact match ratio on required skills + bonus for optional/related same-sector skills + primary-skill emphasis |
-| **L — Location Proximity** | `0.25` | `max(0.0, 1.0 - (distance_km / max(travel_radius_km, 1.0)))` using Haversine distance between approximate localities |
-| **A — Availability Fit** | `0.20` | `1.0` if available for full duration & preferred shift with zero conflicts; `0.6` for partial/flexible shift match |
-| **E — Experience & Track Record** | `0.10` | Normalized years of relevant experience (`min(years / 5.0, 1.0)`) blended with completed-job reputation if available |
-| **W — Wage Compatibility** | `0.10` | `1.0` if `job.daily_wage >= worker.expected_daily_wage`; tapered (`0.5–0.9`) if within negotiable range (`<= 15%` gap); lower if larger gap |
-
-> **Important Note (per Slide 7):** These weights are a transparent starting hypothesis, not a probability of job success. Users make the final decision.
-
-### Step 3: Explainability Output
-Each match returns:
-- `total_score` (0–100)
-- `component_scores` (`S`, `L`, `A`, `E`, `W`)
-- `reasons` (human-readable bullet points, e.g., `"Exact skill match: Masonry (primary skill)"`, `"2.4 km away (within 10 km radius)"`, `"Available on 2026-12-15 (full day)"`, `"Wage INR 850/day meets expected INR 800/day"`)
+1. **Isolated Role Accounts (`accounts` -> `users`):** A person wanting multiple roles registers separate role-specific accounts (`role` in `'worker' | 'employer' | 'client' | 'professional'`).
+2. **Server-Side JWT & Ownership Enforcement:** Every protected write, recommendation, engagement, notification, and preference endpoint validates a signed HS256 JWT, checks the role permission matrix, and verifies record ownership.
+3. **Privacy by Default:** Approximate locality centroids protect home addresses; phone numbers stay masked until an engagement is `accepted`.
+4. **Rate Limits & Audit Logs:** Sliding-window rate limiting on auth and write routes, paired with persistent `audit_logs`.
 
 ---
 
-## 4. Evaluation Strategy (Baseline vs. Ranked Engine)
+## 3. Dual Explainable Matching Engines
 
-To validate whether weighted matching improves relevance over naive lookup:
-- **Baseline:** Simple mandatory-skill filter sorted purely by ascending distance (`distance_km`).
-- **Proposed Engine:** Eligibility filter + weighted explainable ranking (`0.35S + 0.25L + 0.20A + 0.10E + 0.10W`).
-- **Metrics measured on curated test scenarios (`seed_data.json`):**
-  - Top-3 candidate relevance (`Precision@3` / `NDCG@3` against domain-expected rankings)
-  - Number of unsuitable wage/experience mismatches surfaced in Top-3
-  - Average score separation between ideal and marginal candidates
+### Engine 1: Daily-Wage Matching (`Worker <-> Job`)
+- **Independent Hard Filters:** Mandatory skill(s), availability status (`available`), weekday alignment, accepted-booking schedule conflict check, distance `<= travel_radius_km`, and optional user hard filters (`max_distance_km`, `max_daily_wage`, `min_experience_years`, `verified_only`).
+- **Default Weighted Formula:**
+
+$$P_{\text{daily}} = 0.35 S + 0.20 D + 0.20 W + 0.15 E + 0.10 A$$
+
+### Engine 2: Professional Project Matching (`Professional <-> Project`)
+- **Independent Hard Filters:** Mandatory qualifications (`B.Arch`, `M.Tech Structural`, etc.), mandatory licenses (`COA Registered`, `Licensed Structural Engineer`, etc.), specialization overlap, travel radius, and budget ceiling. High scores never compensate for missing mandatory credentials.
+- **Default Weighted Formula:**
+
+$$P_{\text{project}} = 0.25 Q + 0.25 Sp + 0.20 E + 0.15 Pf + 0.05 L + 0.05 F + 0.05 A$$
+
+### Personalization Design Rules
+- Stored per `(account_id, context)` in `matching_preferences`.
+- Weights must be non-negative and sum to `1.0` (`100%`), with instant reset to defaults.
+
+---
+
+## 4. Intelligence, Forecasting & PWA Performance
+
+- **Cold-Start -> ML Readiness:** `recommendation_logs` and `user_interactions` (`view`, `click`, `apply`, `invite`, `accept`, `complete`) collect reliable signals while keeping transparent rule-based ranking active until interaction thresholds are met.
+- **Separate Demand Forecasting Series:** Moving Average (4-week) + Holt Exponential Smoothing compute 4-week forecasts with 80% uncertainty bands and holdout backtest MAE, keeping **Daily-Wage** and **Professional-Project** series strictly separate.
+- **Low-End Phone Strategy:** React `lazy()` code splitting keeps initial compressed JS at `~90 KB` (`< 150 KB` target), paired with `manifest.webmanifest`, service worker caching (`sw.js`), skeleton loaders, debounced search, auto-saved drafts, and an offline submission queue.

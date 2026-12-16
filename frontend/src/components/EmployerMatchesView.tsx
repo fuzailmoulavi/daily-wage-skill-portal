@@ -9,67 +9,85 @@ import {
   Phone,
   Send,
   ShieldCheck,
+  Sliders,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { api } from "../api/client";
+import type { Job, JobRecommendationsResponse, WorkerProfile } from "../types";
+import type { ReportTarget } from "./ReportModal";
 import { ScoreBreakdown } from "./ScoreBreakdown";
+import { SkeletonCards } from "./SkeletonCards";
 import { SkillIcon } from "./SkillIcon";
 
-/**
- * Employer workspace showing posted jobs and ranked eligible worker recommendations.
- */
+interface Props {
+  employerJobs: Job[];
+  selectedJobId: number | null;
+  onSelectJobId: (id: number) => void;
+  onOpenPreferences: () => void;
+  prefVersion: number;
+  onRefreshAll: () => Promise<void>;
+  onOpenReport: (target: ReportTarget) => void;
+  onGoToPostJob: () => void;
+  onToast: (msg: string, isError?: boolean) => void;
+}
+
 export function EmployerMatchesView({
   employerJobs,
   selectedJobId,
   onSelectJobId,
+  onOpenPreferences,
+  prefVersion,
   onRefreshAll,
   onOpenReport,
   onGoToPostJob,
   onToast,
-}) {
-  const [recs, setRecs] = useState(null);
+}: Props) {
+  const [recs, setRecs] = useState<JobRecommendationsResponse | null>(null);
   const [loading, setLoading] = useState(false);
-  const [invitingWorkerId, setInvitingWorkerId] = useState(null);
+  const [invitingWorkerId, setInvitingWorkerId] = useState<number | null>(null);
   const [showExcluded, setShowExcluded] = useState(false);
 
   const activeJobId = selectedJobId || employerJobs[0]?.id || null;
 
-  const loadRecommendations = async (jobId) => {
-    if (!jobId) {
-      setRecs(null);
-      return;
-    }
-    setLoading(true);
-    try {
-      const data = await api.getJobRecommendations(jobId);
-      setRecs(data);
-    } catch (err) {
-      onToast(err.message, true);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const loadRecommendations = useCallback(
+    async (jobId: number | null) => {
+      if (!jobId) {
+        setRecs(null);
+        return;
+      }
+      setLoading(true);
+      try {
+        const data = await api.getJobRecommendations(jobId);
+        setRecs(data);
+      } catch (err) {
+        onToast(err instanceof Error ? err.message : "Load failed", true);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [onToast]
+  );
 
   useEffect(() => {
     loadRecommendations(activeJobId);
-  }, [activeJobId]);
+  }, [activeJobId, prefVersion, loadRecommendations]);
 
-  const handleInvite = async (worker) => {
+  const handleInvite = async (worker: WorkerProfile) => {
     if (!recs?.job) return;
     setInvitingWorkerId(worker.worker_id);
     try {
       await api.createEngagement({
+        opportunity_type: "job",
         job_id: recs.job.id,
         worker_id: worker.worker_id,
-        initiated_by: "employer",
-        proposed_wage: recs.job.daily_wage,
+        proposed_amount: recs.job.daily_wage,
         message: `Invited for ${recs.job.title} at ₹${recs.job.daily_wage}/day in ${recs.job.locality.name}.`,
       });
       onToast(`Invitation sent to ${worker.name}!`);
       await loadRecommendations(recs.job.id);
       await onRefreshAll();
     } catch (err) {
-      onToast(err.message, true);
+      onToast(err instanceof Error ? err.message : "Invite failed", true);
     } finally {
       setInvitingWorkerId(null);
     }
@@ -78,12 +96,12 @@ export function EmployerMatchesView({
   if (employerJobs.length === 0) {
     return (
       <div className="card empty-card">
-        <h2>No jobs posted yet</h2>
+        <h2>No daily jobs posted yet</h2>
         <p className="muted-sm">
-          Post your first daily-wage job to see eligible nearby workers ranked automatically.
+          Post your first job to see eligible nearby workers ranked automatically.
         </p>
         <button type="button" className="btn-primary" onClick={onGoToPostJob}>
-          Post a Job
+          Post a Daily Job
         </button>
       </div>
     );
@@ -96,10 +114,19 @@ export function EmployerMatchesView({
     <div className="stack-lg">
       <div className="card">
         <div className="section-header">
-          <h2>Your Posted Jobs ({employerJobs.length})</h2>
-          <button type="button" className="btn-ghost-sm" onClick={onGoToPostJob}>
-            + Post New Job
-          </button>
+          <h2>Your Daily Jobs ({employerJobs.length})</h2>
+          <div className="row-gap-sm">
+            <button
+              type="button"
+              className="btn-ghost-sm"
+              onClick={onOpenPreferences}
+            >
+              <Sliders size={14} /> Personalize Weights
+            </button>
+            <button type="button" className="btn-ghost-sm" onClick={onGoToPostJob}>
+              + Post Job
+            </button>
+          </div>
         </div>
 
         <div className="job-selector-row">
@@ -151,20 +178,23 @@ export function EmployerMatchesView({
       )}
 
       <div className="section-header">
-        <h2>Ranked Eligible Candidates ({eligible.length})</h2>
-        <span className="muted-sm">
-          Sorted by 0.35S + 0.25L + 0.20A + 0.10E + 0.10W
-        </span>
+        <h2>Ranked Eligible Workers ({eligible.length})</h2>
+        {recs?.weights_used && (
+          <span className="muted-sm">
+            S {Math.round((recs.weights_used.skill || 0) * 100)}% • D{" "}
+            {Math.round((recs.weights_used.distance || 0) * 100)}% • W{" "}
+            {Math.round((recs.weights_used.wage || 0) * 100)}% • E{" "}
+            {Math.round((recs.weights_used.experience || 0) * 100)}% • A{" "}
+            {Math.round((recs.weights_used.availability || 0) * 100)}%
+          </span>
+        )}
       </div>
 
       {loading ? (
-        <div className="card">Calculating local skill matches...</div>
+        <SkeletonCards count={2} />
       ) : eligible.length === 0 ? (
         <div className="card empty-card">
-          <p>No eligible workers match this job right now.</p>
-          <p className="muted-sm">
-            Check the filtered-out list below to see whether travel radius, date conflicts, or skills excluded candidates.
-          </p>
+          <p>No eligible workers match your job criteria and hard filters.</p>
         </div>
       ) : (
         <div className="cards-grid">
@@ -213,7 +243,20 @@ export function EmployerMatchesView({
 
               {worker.bio_note && <p className="muted-sm">{worker.bio_note}</p>}
 
-              <ScoreBreakdown match={match} defaultOpen={idx === 0} />
+              <ScoreBreakdown
+                match={match}
+                defaultOpen={idx === 0}
+                onExpand={() =>
+                  api
+                    .logInteraction({
+                      context: "daily_wage",
+                      entity_type: "worker",
+                      entity_id: worker.worker_id,
+                      action: "click",
+                    })
+                    .catch(() => {})
+                }
+              />
 
               <div className="card-actions">
                 {worker.phone ? (
@@ -254,8 +297,8 @@ export function EmployerMatchesView({
                     className="btn-ghost-sm"
                     onClick={() =>
                       onOpenReport({
-                        type: "user",
-                        id: worker.user_id,
+                        type: "account",
+                        id: worker.account_id,
                         label: worker.name,
                       })
                     }
@@ -278,7 +321,7 @@ export function EmployerMatchesView({
           >
             {showExcluded
               ? `Hide ${excluded.length} filtered-out workers`
-              : `Show ${excluded.length} workers excluded by Step 1 eligibility`}
+              : `Show ${excluded.length} workers excluded by eligibility checks`}
           </button>
 
           {showExcluded && (

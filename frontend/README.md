@@ -1,9 +1,8 @@
-# Frontend — Local Job & Skill Matching Portal
+# Frontend — Local Worker Multi-Role PWA
 
-Mobile-first React + Vite UI built for low-friction daily-wage job discovery, employer hiring, explainable skill matching, and baseline evaluation.
+React 19 + TypeScript + Vite frontend featuring role-specific dashboards (`Worker`, `Employer`, `Client`, `Professional`), personalized matching sliders, dual evaluation (`Match Lab`), demand forecasting (`Forecast`), and offline-aware PWA support (`manifest.webmanifest`, `sw.js`, local drafts, and offline queue).
 
-## Run Locally
-
-1. Start the FastAPI backend (`backend/.venv/Scripts/uvicorn.exe app.main:app --reload`).
-2. Start the frontend (`npm run dev` inside `frontend/`).
-3. Open `http://localhost:5173`. Vite proxies `/api` requests to `http://127.0.0.1:8000`.
+## Commands
+- `npm.cmd run dev -- --host --port 5173` — Start dev server proxying `/api` to FastAPI (`127.0.0.1:8000`)
+- `npm.cmd run typecheck` — Strict TypeScript verification (`tsc --noEmit`)
+- `npm.cmd run build` — Typecheck + code-split Vite production bundle

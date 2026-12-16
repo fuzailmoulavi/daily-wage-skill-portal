@@ -1,18 +1,27 @@
 import { Flag, X } from "lucide-react";
-import { useState } from "react";
+import { FormEvent, useState } from "react";
 import { api } from "../api/client";
 
 const REASONS = [
-  "Unclear or unfair wage terms",
+  "Unclear or unfair wage/fee terms",
   "Suspicious or fake listing",
-  "Incorrect location or hours",
-  "Safety concern or dispute",
+  "Missing required license or safety concern",
+  "Payment or contract dispute",
 ];
 
-/**
- * Safety & dispute reporting modal (Slide 11 safeguard).
- */
-export function ReportModal({ target, reporterUserId, onClose, onSubmitted }) {
+export interface ReportTarget {
+  type: "job" | "project" | "account";
+  id: number;
+  label: string;
+}
+
+interface Props {
+  target: ReportTarget | null;
+  onClose: () => void;
+  onSubmitted: () => void;
+}
+
+export function ReportModal({ target, onClose, onSubmitted }: Props) {
   const [reason, setReason] = useState(REASONS[0]);
   const [details, setDetails] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -20,13 +29,12 @@ export function ReportModal({ target, reporterUserId, onClose, onSubmitted }) {
 
   if (!target) return null;
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
     setError("");
     try {
       await api.submitReport({
-        reporter_user_id: reporterUserId,
         target_type: target.type,
         target_id: target.id,
         reason,
@@ -35,7 +43,7 @@ export function ReportModal({ target, reporterUserId, onClose, onSubmitted }) {
       onSubmitted();
       onClose();
     } catch (err) {
-      setError(err.message);
+      setError(err instanceof Error ? err.message : "Failed to submit report");
     } finally {
       setSubmitting(false);
     }

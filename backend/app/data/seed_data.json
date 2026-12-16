@@ -2,6 +2,7 @@
   "workers": [
     {
       "key": "abdul_rahman",
+      "login_identifier": "worker_abdul",
       "name": "Abdul Rahman",
       "phone": "+91-90000-10001",
       "locality": "Shamsuddin Circle",
@@ -21,10 +22,14 @@
         { "slug": "masonry", "is_primary": true, "years_in_skill": 8.0 },
         { "slug": "tile_fixing", "is_primary": false, "years_in_skill": 3.0 },
         { "slug": "construction_helper", "is_primary": false, "years_in_skill": 8.0 }
+      ],
+      "documents": [
+        { "doc_type": "id_card", "title": "Aadhaar eKYC", "reference_number": "XXXX-4421", "verified_status": "verified" }
       ]
     },
     {
       "key": "ganesh_naik",
+      "login_identifier": "worker_ganesh",
       "name": "Ganesh Naik",
       "phone": "+91-90000-10002",
       "locality": "Ranginkatte",
@@ -47,6 +52,7 @@
     },
     {
       "key": "salim_sheikh",
+      "login_identifier": "worker_salim",
       "name": "Salim Sheikh",
       "phone": "+91-90000-10003",
       "locality": "Nawayath Colony",
@@ -69,6 +75,7 @@
     },
     {
       "key": "ramesh_achari",
+      "login_identifier": "worker_ramesh",
       "name": "Ramesh Achari",
       "phone": "+91-90000-10004",
       "locality": "Bhatkal Main Circle (Bus Stand)",
@@ -91,6 +98,7 @@
     },
     {
       "key": "irfan_mulla",
+      "login_identifier": "worker_irfan",
       "name": "Irfan Mulla",
       "phone": "+91-90000-10005",
       "locality": "Jali",
@@ -109,10 +117,14 @@
       "skills": [
         { "slug": "electrical", "is_primary": true, "years_in_skill": 6.0 },
         { "slug": "appliance_repair", "is_primary": false, "years_in_skill": 3.0 }
+      ],
+      "documents": [
+        { "doc_type": "trade_license", "title": "Wireman Permit", "reference_number": "KARN-EL-8821", "verified_status": "verified" }
       ]
     },
     {
       "key": "manjunath_mogera",
+      "login_identifier": "worker_manjunath",
       "name": "Manjunath Mogera",
       "phone": "+91-90000-10006",
       "locality": "Tenginagundi",
@@ -135,6 +147,7 @@
     },
     {
       "key": "lakshmi_devadiga",
+      "login_identifier": "worker_lakshmi",
       "name": "Lakshmi Devadiga",
       "phone": "+91-90000-10007",
       "locality": "Sagar Road (AITM / Konar)",
@@ -157,6 +170,7 @@
     },
     {
       "key": "suresh_gond",
+      "login_identifier": "worker_suresh",
       "name": "Suresh Gond",
       "phone": "+91-90000-10008",
       "locality": "Shirali",
@@ -179,6 +193,7 @@
     },
     {
       "key": "bilal_kazia",
+      "login_identifier": "worker_bilal",
       "name": "Bilal Kazia",
       "phone": "+91-90000-10009",
       "locality": "Heble",
@@ -202,6 +217,7 @@
     },
     {
       "key": "imran_khan_distant",
+      "login_identifier": "worker_imran",
       "name": "Imran Khan",
       "phone": "+91-90000-10010",
       "locality": "Murdeshwar",
@@ -223,6 +239,7 @@
     },
     {
       "key": "raju_busy",
+      "login_identifier": "worker_raju",
       "name": "Raju Pujari",
       "phone": "+91-90000-10011",
       "locality": "Bhatkal Main Circle (Bus Stand)",
@@ -245,6 +262,7 @@
     },
     {
       "key": "santosh_moger",
+      "login_identifier": "worker_santosh",
       "name": "Santosh Moger",
       "phone": "+91-90000-10012",
       "locality": "Nawayath Colony",
@@ -269,6 +287,7 @@
   "employers": [
     {
       "key": "kareem_constructions",
+      "login_identifier": "emp_kareem",
       "name": "Kareem Siddiqui",
       "phone": "+91-90000-20001",
       "locality": "Ranginkatte",
@@ -280,6 +299,7 @@
     },
     {
       "key": "sharma_household",
+      "login_identifier": "emp_prakash",
       "name": "Prakash Prabhu",
       "phone": "+91-90000-20002",
       "locality": "Sagar Road (AITM / Konar)",
@@ -291,6 +311,7 @@
     },
     {
       "key": "bhatkal_traders",
+      "login_identifier": "emp_nisar",
       "name": "Nisar Ahmed",
       "phone": "+91-90000-20003",
       "locality": "Bhatkal Main Circle (Bus Stand)",
@@ -302,6 +323,7 @@
     },
     {
       "key": "heble_farm",
+      "login_identifier": "emp_mohan",
       "name": "Mohan Hegde",
       "phone": "+91-90000-20004",
       "locality": "Heble",
@@ -310,6 +332,234 @@
       "employer_type": "farm",
       "organization_name": "Hegde Areca Plantation",
       "avg_rating": 4.8
+    }
+  ],
+  "clients": [
+    {
+      "key": "tariq_developers",
+      "login_identifier": "client_tariq",
+      "name": "Tariq Damda",
+      "phone": "+91-90000-30001",
+      "locality": "Shamsuddin Circle",
+      "preferred_language": "en",
+      "is_verified": true,
+      "client_type": "developer",
+      "organization_name": "Tariq Coastal Developers",
+      "avg_rating": 4.8
+    },
+    {
+      "key": "heritage_home",
+      "login_identifier": "client_farooq",
+      "name": "Farooq Ruknuddin",
+      "phone": "+91-90000-30002",
+      "locality": "Nawayath Colony",
+      "preferred_language": "en",
+      "is_verified": true,
+      "client_type": "homeowner",
+      "organization_name": "Ruknuddin Family Villa",
+      "avg_rating": 4.9
+    },
+    {
+      "key": "anjuman_campus",
+      "login_identifier": "client_campus",
+      "name": "Prof. Ismail Kola",
+      "phone": "+91-90000-30003",
+      "locality": "Sagar Road (AITM / Konar)",
+      "preferred_language": "en",
+      "is_verified": true,
+      "client_type": "institution",
+      "organization_name": "Campus Facilities Trust",
+      "avg_rating": 4.7
+    }
+  ],
+  "professionals": [
+    {
+      "key": "ar_ayesha",
+      "login_identifier": "prof_ayesha",
+      "name": "Ar. Ayesha Kazia",
+      "phone": "+91-90000-40001",
+      "locality": "Nawayath Colony",
+      "preferred_language": "en",
+      "is_verified": true,
+      "specialization": "architect",
+      "secondary_specializations": ["interior_designer"],
+      "qualifications": ["B.Arch", "M.Arch"],
+      "licenses": ["COA Registered"],
+      "experience_years": 9.0,
+      "expected_fee": 85000,
+      "fee_unit": "per_project",
+      "travel_radius_km": 25.0,
+      "availability_status": "available",
+      "completed_projects_count": 12,
+      "avg_rating": 4.9,
+      "bio_note": "Coastal climate-responsive residential architecture, 3D elevations, and municipal plan approvals.",
+      "portfolio": [
+        {
+          "title": "Nawayath Duplex Courtyard Villa",
+          "category": "architect",
+          "location_name": "Nawayath Colony",
+          "completion_year": 2025,
+          "project_value_inr": 6500000,
+          "summary": "2,800 sq ft laterite-and-timber home engineered for monsoon ventilation."
+        },
+        {
+          "title": "Bhatkal Pediatric Clinic Interior",
+          "category": "interior_designer",
+          "location_name": "Shamsuddin Circle",
+          "completion_year": 2026,
+          "project_value_inr": 1400000,
+          "summary": "Patient waiting lounge, acoustic partitions, and daylight-first layout."
+        }
+      ],
+      "documents": [
+        { "doc_type": "license", "title": "Council of Architecture Registration", "reference_number": "CA/2018/91402", "verified_status": "verified" }
+      ]
+    },
+    {
+      "key": "eng_zubair",
+      "login_identifier": "prof_zubair",
+      "name": "Eng. Zubair Bhatkal",
+      "phone": "+91-90000-40002",
+      "locality": "Bhatkal Main Circle (Bus Stand)",
+      "preferred_language": "en",
+      "is_verified": true,
+      "specialization": "civil_engineer",
+      "secondary_specializations": ["contractor"],
+      "qualifications": ["B.E. Civil"],
+      "licenses": ["Municipal Building Engineer", "PWD Class-I Contractor"],
+      "experience_years": 7.5,
+      "expected_fee": 75000,
+      "fee_unit": "per_project",
+      "travel_radius_km": 30.0,
+      "availability_status": "available",
+      "completed_projects_count": 15,
+      "avg_rating": 4.7,
+      "bio_note": "BOQ cost estimation, RCC quality testing, and institutional building supervision.",
+      "portfolio": [
+        {
+          "title": "Sagar Road Academic Lab Wing",
+          "category": "civil_engineer",
+          "location_name": "Sagar Road (AITM / Konar)",
+          "completion_year": 2025,
+          "project_value_inr": 11500000,
+          "summary": "Supervised foundation, plinth beams, and slab curing on a 2-storey block."
+        },
+        {
+          "title": "Jali Coastal Retaining Wall",
+          "category": "contractor",
+          "location_name": "Jali",
+          "completion_year": 2024,
+          "project_value_inr": 2400000,
+          "summary": "Reinforced masonry retaining structure protecting seaside plot."
+        }
+      ],
+      "documents": [
+        { "doc_type": "license", "title": "Municipal Building Engineer Permit", "reference_number": "TMC-BH-410", "verified_status": "verified" }
+      ]
+    },
+    {
+      "key": "eng_vinayak",
+      "login_identifier": "prof_vinayak",
+      "name": "Eng. Vinayak Hegde",
+      "phone": "+91-90000-40003",
+      "locality": "Shirali",
+      "preferred_language": "en",
+      "is_verified": true,
+      "specialization": "structural_engineer",
+      "secondary_specializations": ["civil_engineer"],
+      "qualifications": ["B.E. Civil", "M.Tech Structural"],
+      "licenses": ["Licensed Structural Engineer", "Municipal Building Engineer"],
+      "experience_years": 11.0,
+      "expected_fee": 95000,
+      "fee_unit": "per_project",
+      "travel_radius_km": 30.0,
+      "availability_status": "available",
+      "completed_projects_count": 19,
+      "avg_rating": 4.9,
+      "bio_note": "Multi-storey RCC design, foundation load checks, and structural safety certification.",
+      "portfolio": [
+        {
+          "title": "NH-66 Commercial Arcade RCC Design",
+          "category": "structural_engineer",
+          "location_name": "Shamsuddin Circle",
+          "completion_year": 2025,
+          "project_value_inr": 28000000,
+          "summary": "Column-beam framing and seismic detailing for G+3 retail plaza."
+        },
+        {
+          "title": "Murdeshwar Lodge Retrofit Audit",
+          "category": "structural_engineer",
+          "location_name": "Murdeshwar",
+          "completion_year": 2024,
+          "project_value_inr": 4500000,
+          "summary": "Non-destructive rebound hammer testing and column jacketing plan."
+        }
+      ],
+      "documents": [
+        { "doc_type": "license", "title": "Structural Safety Engineer License", "reference_number": "KSE-STR-2291", "verified_status": "verified" }
+      ]
+    },
+    {
+      "key": "imtiyaz_contractor",
+      "login_identifier": "prof_imtiyaz",
+      "name": "Imtiyaz Civil Contractors",
+      "phone": "+91-90000-40004",
+      "locality": "Ranginkatte",
+      "preferred_language": "en",
+      "is_verified": true,
+      "specialization": "contractor",
+      "secondary_specializations": ["civil_engineer"],
+      "qualifications": ["Diploma Civil"],
+      "licenses": ["PWD Class-I Contractor", "GST Registered Contractor"],
+      "experience_years": 12.0,
+      "expected_fee": 120000,
+      "fee_unit": "per_project",
+      "travel_radius_km": 20.0,
+      "availability_status": "available",
+      "completed_projects_count": 21,
+      "avg_rating": 4.6,
+      "bio_note": "Turnkey construction team handling excavation through finishing.",
+      "portfolio": [
+        {
+          "title": "Ranginkatte Twin Townhouses",
+          "category": "contractor",
+          "location_name": "Ranginkatte",
+          "completion_year": 2025,
+          "project_value_inr": 8800000,
+          "summary": "Delivered 2 residential units ahead of monsoon schedule."
+        }
+      ]
+    },
+    {
+      "key": "unlicensed_studio",
+      "login_identifier": "prof_naveed",
+      "name": "Naveed Design Studio",
+      "phone": "+91-90000-40005",
+      "locality": "Shamsuddin Circle",
+      "preferred_language": "en",
+      "is_verified": false,
+      "specialization": "architect",
+      "secondary_specializations": ["interior_designer"],
+      "qualifications": ["Diploma Civil"],
+      "licenses": [],
+      "experience_years": 4.0,
+      "expected_fee": 55000,
+      "fee_unit": "per_project",
+      "travel_radius_km": 15.0,
+      "availability_status": "available",
+      "completed_projects_count": 3,
+      "avg_rating": 4.2,
+      "bio_note": "3D visualization and drafting studio (no COA architectural license).",
+      "portfolio": [
+        {
+          "title": "Boutique Shop Elevation",
+          "category": "interior_designer",
+          "location_name": "Bhatkal Main Circle (Bus Stand)",
+          "completion_year": 2025,
+          "project_value_inr": 750000,
+          "summary": "Shop facade cladding and signage layout."
+        }
+      ]
     }
   ],
   "jobs": [
@@ -458,36 +708,126 @@
       ]
     }
   ],
+  "projects": [
+    {
+      "key": "proj_villa_design",
+      "client_key": "heritage_home",
+      "title": "3BHK Coastal Villa Architecture & Municipal Plans",
+      "specialization": "architect",
+      "scope_summary": "Complete architectural floor plan, coastal ventilation design, 3D elevation, and municipal approval drawings for a 2,600 sq ft family plot.",
+      "budget_min": 65000,
+      "budget_max": 110000,
+      "start_date": "2026-12-20",
+      "duration_weeks": 6,
+      "locality": "Nawayath Colony",
+      "required_qualifications": ["B.Arch"],
+      "required_licenses": ["COA Registered"],
+      "preferred_specializations": ["interior_designer"],
+      "status": "open"
+    },
+    {
+      "key": "proj_structural_audit",
+      "client_key": "tariq_developers",
+      "title": "G+3 Commercial Plaza Structural Design & Audit",
+      "specialization": "structural_engineer",
+      "scope_summary": "RCC frame analysis, footing load verification, and structural stability sign-off for a commercial retail building near Shamsuddin Circle.",
+      "budget_min": 75000,
+      "budget_max": 120000,
+      "start_date": "2026-12-22",
+      "duration_weeks": 4,
+      "locality": "Shamsuddin Circle",
+      "required_qualifications": ["M.Tech Structural"],
+      "required_licenses": ["Licensed Structural Engineer"],
+      "preferred_specializations": ["civil_engineer"],
+      "status": "open"
+    },
+    {
+      "key": "proj_annex_build",
+      "client_key": "anjuman_campus",
+      "title": "Campus Academic Annex Civil Supervision & BOQ",
+      "specialization": "civil_engineer",
+      "scope_summary": "Prepare BOQ, inspect reinforcement & concrete curing, and manage weekly site progress on Sagar Road annex block.",
+      "budget_min": 60000,
+      "budget_max": 100000,
+      "start_date": "2026-12-21",
+      "duration_weeks": 8,
+      "locality": "Sagar Road (AITM / Konar)",
+      "required_qualifications": ["B.E. Civil"],
+      "required_licenses": ["Municipal Building Engineer"],
+      "preferred_specializations": ["contractor"],
+      "status": "open"
+    },
+    {
+      "key": "proj_completed_clinic",
+      "client_key": "tariq_developers",
+      "title": "Shamsuddin Clinic Interior & Space Plan",
+      "specialization": "interior_designer",
+      "scope_summary": "Completed interior fit-out plan, lighting design, and acoustic partitioning.",
+      "budget_min": 55000,
+      "budget_max": 90000,
+      "start_date": "2026-11-15",
+      "duration_weeks": 3,
+      "locality": "Shamsuddin Circle",
+      "required_qualifications": ["B.Arch"],
+      "required_licenses": ["COA Registered"],
+      "preferred_specializations": ["architect"],
+      "status": "completed"
+    }
+  ],
   "engagements": [
     {
+      "opportunity_type": "job",
       "job_key": "job_compound_wall",
       "worker_key": "abdul_rahman",
       "initiated_by": "employer",
       "status": "pending",
-      "proposed_wage": 950,
+      "proposed_amount": 950,
       "contact_shared": false,
       "message": "Your masonry experience near Shamsuddin Circle matches our Ranginkatte wall project."
     },
     {
+      "opportunity_type": "job",
       "job_key": "job_godown_unload",
       "worker_key": "bilal_kazia",
       "initiated_by": "worker",
       "status": "accepted",
-      "proposed_wage": 700,
+      "proposed_amount": 700,
       "contact_shared": true,
       "message": "Available at 7:30 AM, have done tile box stacking before."
     },
     {
+      "opportunity_type": "job",
       "job_key": "job_bathroom_plumbing_done",
       "worker_key": "manjunath_mogera",
       "initiated_by": "worker",
       "status": "completed",
-      "proposed_wage": 850,
+      "proposed_amount": 850,
       "contact_shared": true,
       "message": "Completed pipe and valve work on schedule.",
       "worker_rating": 5,
       "employer_rating": 5
+    },
+    {
+      "opportunity_type": "project",
+      "project_key": "proj_completed_clinic",
+      "professional_key": "ar_ayesha",
+      "initiated_by": "professional",
+      "status": "completed",
+      "proposed_amount": 82000,
+      "contact_shared": true,
+      "message": "Delivered full interior drawings and lighting layout on time.",
+      "worker_rating": 5,
+      "employer_rating": 5
     }
+  ],
+  "demand_history": [
+    { "series_type": "daily_wage", "occupation_key": "masonry", "occupation_label": "Mason", "locality": "Bhatkal Main Circle (Bus Stand)", "weeks": [12, 14, 13, 15, 16, 17, 16, 19, 20, 22] },
+    { "series_type": "daily_wage", "occupation_key": "construction_helper", "occupation_label": "Construction Helper", "locality": "Shamsuddin Circle", "weeks": [18, 20, 19, 22, 21, 24, 23, 25, 27, 28] },
+    { "series_type": "daily_wage", "occupation_key": "electrical", "occupation_label": "Electrician", "locality": "Sagar Road (AITM / Konar)", "weeks": [7, 8, 9, 8, 10, 9, 11, 12, 11, 13] },
+    { "series_type": "daily_wage", "occupation_key": "farm_labour", "occupation_label": "Farm Labourer", "locality": "Heble", "weeks": [14, 13, 12, 15, 16, 18, 17, 19, 21, 20] },
+    { "series_type": "professional_project", "occupation_key": "architect", "occupation_label": "Architect", "locality": "Nawayath Colony", "weeks": [3, 3, 4, 4, 5, 4, 6, 5, 6, 7] },
+    { "series_type": "professional_project", "occupation_key": "civil_engineer", "occupation_label": "Civil Engineer", "locality": "Sagar Road (AITM / Konar)", "weeks": [4, 5, 4, 6, 5, 6, 7, 7, 8, 8] },
+    { "series_type": "professional_project", "occupation_key": "structural_engineer", "occupation_label": "Structural Engineer", "locality": "Shamsuddin Circle", "weeks": [2, 2, 3, 2, 3, 4, 3, 4, 5, 5] }
   ],
   "evaluation_cases": [
     {
@@ -495,7 +835,7 @@
       "job_key": "job_compound_wall",
       "expected_top_worker": "abdul_rahman",
       "expected_excluded_workers": ["imran_khan_distant", "raju_busy"],
-      "notes": "Distance-only baseline puts Ganesh Naik (0 km, secondary masonry, afternoon-only, wage mismatch INR 1150 non-negotiable) above Abdul Rahman (2.1 km, primary masonry 8 yrs, full day, INR 900). Weighted engine fixes this."
+      "notes": "Distance-only baseline puts Ganesh Naik (0 km, secondary masonry, afternoon-only, wage mismatch INR 1150 non-negotiable) above Abdul Rahman (1.5 km, primary masonry 8 yrs, full day, INR 900). Weighted engine fixes this."
     },
     {
       "name": "Shamsuddin Circle Construction Helper",
@@ -524,7 +864,30 @@
       "job_key": "job_areca_farm",
       "expected_top_worker": "suresh_gond",
       "expected_relevant_workers": ["suresh_gond"],
-      "notes": "Suresh Gond from Shirali (4 km from Heble, 15 km radius) satisfies mandatory farm_labour and optional gardening."
+      "notes": "Suresh Gond from Shirali (3.8 km from Heble, 15 km radius) satisfies mandatory farm_labour and optional gardening."
+    }
+  ],
+  "project_evaluation_cases": [
+    {
+      "name": "Nawayath Colony 3BHK Villa Architecture",
+      "project_key": "proj_villa_design",
+      "expected_top_professional": "ar_ayesha",
+      "expected_excluded_professionals": ["unlicensed_studio"],
+      "notes": "Naveed Design Studio is closest/cheapest at Shamsuddin Circle but lacks mandatory B.Arch & COA Registered license, so must be excluded."
+    },
+    {
+      "name": "Shamsuddin Commercial Structural Audit",
+      "project_key": "proj_structural_audit",
+      "expected_top_professional": "eng_vinayak",
+      "expected_excluded_professionals": ["eng_zubair", "imtiyaz_contractor"],
+      "notes": "Eng. Vinayak Hegde meets mandatory M.Tech Structural & Licensed Structural Engineer requirements; others fail mandatory credentials."
+    },
+    {
+      "name": "Sagar Road Campus Annex Supervision",
+      "project_key": "proj_annex_build",
+      "expected_top_professional": "eng_zubair",
+      "expected_relevant_professionals": ["eng_zubair", "eng_vinayak"],
+      "notes": "Eng. Zubair Bhatkal has exact civil_engineer specialization, contractor secondary fit, closer location, and lower fee."
     }
   ]
 }

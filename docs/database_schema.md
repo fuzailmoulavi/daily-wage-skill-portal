@@ -1,105 +1,39 @@
-# Database Schema Design
+# Database Schema Design (Multi-Role Marketplace)
 
-The database layer uses **SQLAlchemy 2.0** with portable column types so it runs zero-config on **SQLite** for the MVP and can migrate directly to **PostgreSQL** by updating `DATABASE_URL`.
+Portable **SQLAlchemy 2.0** ORM models ([backend/app/db/models.py](../backend/app/db/models.py)) and SQL reference ([backend/app/db/schema.sql](../backend/app/db/schema.sql)) running zero-config on **SQLite** and ready for **PostgreSQL** via `DATABASE_URL`.
 
 ## Entity-Relationship Diagram
 
 ```mermaid
 erDiagram
-    LOCALITIES ||--o{ USERS : "resides_near"
-    LOCALITIES ||--o{ JOBS : "located_near"
-    USERS ||--o| WORKER_PROFILES : "has_worker_profile"
-    USERS ||--o| EMPLOYER_PROFILES : "has_employer_profile"
-    USERS ||--o{ NOTIFICATIONS : "receives"
-    USERS ||--o{ REPORTS : "submits"
-    SKILLS ||--o{ WORKER_SKILLS : "possessed_by"
-    WORKER_PROFILES ||--o{ WORKER_SKILLS : "lists"
+    LOCALITIES ||--o{ USERS : "near"
+    LOCALITIES ||--o{ JOBS : "site"
+    LOCALITIES ||--o{ PROJECTS : "site"
+    LOCALITIES ||--o{ DEMAND_HISTORY : "region"
+    USERS ||--o{ ACCOUNTS : "owns_role_accounts"
+    ACCOUNTS ||--o{ USER_DOCUMENTS : "verifies"
+    ACCOUNTS ||--o| WORKER_PROFILES : "worker"
+    ACCOUNTS ||--o| EMPLOYER_PROFILES : "employer"
+    ACCOUNTS ||--o| CLIENT_PROFILES : "client"
+    ACCOUNTS ||--o| PROFESSIONAL_PROFILES : "professional"
+    ACCOUNTS ||--o{ MATCHING_PREFERENCES : "personalizes"
+    ACCOUNTS ||--o{ NOTIFICATIONS : "receives"
+    ACCOUNTS ||--o{ AUDIT_LOGS : "audited"
+    WORKER_PROFILES ||--o{ WORKER_SKILLS : "has"
+    SKILLS ||--o{ WORKER_SKILLS : "tagged"
     EMPLOYER_PROFILES ||--o{ JOBS : "posts"
     JOBS ||--o{ JOB_SKILLS : "requires"
     SKILLS ||--o{ JOB_SKILLS : "required_in"
-    JOBS ||--o{ ENGAGEMENTS : "has_applications_invites"
-    WORKER_PROFILES ||--o{ ENGAGEMENTS : "participates_in"
-
-    LOCALITIES {
-        int id PK
-        string name UK
-        string zone
-        float latitude
-        float longitude
-    }
-    SKILLS {
-        int id PK
-        string slug UK
-        string name
-        string sector
-        string icon_key
-        int typical_wage_min
-        int typical_wage_max
-    }
-    USERS {
-        int id PK
-        string name
-        string role
-        string phone
-        int locality_id FK
-        string preferred_language
-        bool is_verified
-    }
-    WORKER_PROFILES {
-        int id PK
-        int user_id FK
-        float experience_years
-        int expected_daily_wage
-        bool wage_negotiable
-        float travel_radius_km
-        string availability_status
-        string shift_preference
-        json available_weekdays
-        int completed_jobs_count
-        float avg_rating
-    }
-    EMPLOYER_PROFILES {
-        int id PK
-        int user_id FK
-        string employer_type
-        string organization_name
-        float avg_rating
-        int total_jobs_posted
-    }
-    JOBS {
-        int id PK
-        int employer_id FK
-        string title
-        string sector
-        int daily_wage
-        bool wage_negotiable
-        date work_date
-        int duration_days
-        string shift
-        float hours_per_day
-        int workers_needed
-        int locality_id FK
-        string status
-    }
-    ENGAGEMENTS {
-        int id PK
-        int job_id FK
-        int worker_id FK
-        string initiated_by
-        string status
-        int proposed_wage
-        float match_score
-        json match_explanation
-        bool contact_shared
-        int worker_rating
-        int employer_rating
-    }
+    CLIENT_PROFILES ||--o{ PROJECTS : "creates"
+    PROFESSIONAL_PROFILES ||--o{ PORTFOLIO_ITEMS : "showcases"
+    JOBS ||--o{ ENGAGEMENTS : "job_requests"
+    PROJECTS ||--o{ ENGAGEMENTS : "project_requests"
+    ENGAGEMENTS ||--o{ REVIEWS : "reviewed_in"
 ```
 
-## Key Privacy & Integrity Rules
+## Table Groups
 
-1. **Approximate Location Only (`localities`):** Workers and jobs link to `localities` (city junctions / wards) rather than exact street coordinates.
-2. **Consent-Gated Contact (`engagements.contact_shared`):** API serializers withhold `users.phone` from public listings and only reveal contact details once an engagement is `accepted` (or `completed`) and `contact_shared` is true.
-3. **One Engagement Per Worker-Job Pair:** `UNIQUE (job_id, worker_id)` prevents duplicate applications or invitations for the same job.
-4. **Status Lifecycle:** `pending -> accepted / declined / withdrawn -> completed`.
-5. **SQLite to PostgreSQL Portability:** Uses standard SQL types (`INTEGER`, `VARCHAR`, `FLOAT`, `BOOLEAN`, `DATE`, `DATETIME`, `JSON`), avoiding SQLite-only or Postgres-only types during MVP while keeping a clean path to PostGIS later.
+1. **Identity & Security:** `users`, `accounts` (role-isolated credentials), `user_documents`, `audit_logs`, `reports`.
+2. **Role Profiles:** `worker_profiles`, `worker_skills`, `employer_profiles`, `client_profiles`, `professional_profiles`, `portfolio_items`.
+3. **Marketplace:** `jobs`, `job_skills`, `projects`, `engagements` (dual `job` / `project` tracking with `contact_shared` consent), `reviews`, `notifications`.
+4. **Intelligence & Personalization:** `matching_preferences`, `recommendation_logs`, `user_interactions`, `demand_history`.

@@ -9,54 +9,69 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { api } from "../api/client";
+import type { Engagement, RoleType } from "../types";
 import { ScoreBreakdown } from "./ScoreBreakdown";
 
-/**
- * Applications & Invitations tracker with consent-gated phone reveal and completion ratings.
- */
-export function EngagementsView({ role, engagements, onRefresh, onToast }) {
+interface Props {
+  role: RoleType;
+  engagements: Engagement[];
+  onRefresh: () => Promise<void>;
+  onToast: (msg: string, isError?: boolean) => void;
+}
+
+export function EngagementsView({ role, engagements, onRefresh, onToast }: Props) {
   const [statusFilter, setStatusFilter] = useState("all");
-  const [busyId, setBusyId] = useState(null);
-  const [ratingMap, setRatingMap] = useState({});
+  const [busyId, setBusyId] = useState<number | null>(null);
+  const [ratingMap, setRatingMap] = useState<Record<number, number>>({});
+  const [commentMap, setCommentMap] = useState<Record<number, string>>({});
 
   const visible = engagements.filter((eng) =>
     statusFilter === "all" ? true : eng.status === statusFilter
   );
 
-  const handleRespond = async (eng, nextStatus, extra = {}) => {
+  const handleRespond = async (
+    eng: Engagement,
+    nextStatus: string,
+    extra: Record<string, unknown> = {}
+  ) => {
     setBusyId(eng.id);
     try {
       await api.respondEngagement(eng.id, { status: nextStatus, ...extra });
-      onToast(`Request marked as ${nextStatus}!`);
+      onToast(`Updated to ${nextStatus}!`);
       await onRefresh();
     } catch (err) {
-      onToast(err.message, true);
+      onToast(err instanceof Error ? err.message : "Action failed", true);
     } finally {
       setBusyId(null);
     }
   };
 
-  const canRespond = (eng) => {
+  const isCandidateRole = role === "worker" || role === "professional";
+
+  const canRespond = (eng: Engagement) => {
     if (eng.status !== "pending") return false;
     return (
       (role === "worker" && eng.initiated_by === "employer") ||
-      (role === "employer" && eng.initiated_by === "worker")
+      (role === "employer" && eng.initiated_by === "worker") ||
+      (role === "professional" && eng.initiated_by === "client") ||
+      (role === "client" && eng.initiated_by === "professional")
     );
   };
 
-  const canWithdraw = (eng) => {
+  const canWithdraw = (eng: Engagement) => {
     if (eng.status !== "pending") return false;
-    return (
-      (role === "worker" && eng.initiated_by === "worker") ||
-      (role === "employer" && eng.initiated_by === "employer")
-    );
+    return eng.initiated_by === role;
   };
 
   return (
     <div className="stack-lg">
       <div className="card filter-card">
         <div className="section-header">
-          <h2>{role === "worker" ? "My Applications & Invites" : "Hiring Requests & Bookings"}</h2>
+          <h2>
+            {isCandidateRole
+              ? "My Applications & Invitations"
+              : "Hiring Requests & Active Teams"}
+          </h2>
           <span className="muted-sm">{engagements.length} total</span>
         </div>
 
@@ -82,47 +97,49 @@ export function EngagementsView({ role, engagements, onRefresh, onToast }) {
         <div className="cards-grid">
           {visible.map((eng) => {
             const rating = ratingMap[eng.id] ?? 5;
-            const counterpartPhone =
-              role === "worker"
-                ? eng.employer_contact_phone
-                : eng.worker_contact_phone;
+            const counterpartPhone = isCandidateRole
+              ? eng.owner_contact_phone
+              : eng.candidate_contact_phone;
 
             return (
               <article key={eng.id} className="card">
                 <div className="job-card-top">
                   <div>
                     <div className="row-gap-sm">
+                      <span className="sector-tag">{eng.opportunity_type}</span>
                       <span className="tag-soft">
-                        {eng.initiated_by === "employer"
-                          ? "Employer Invite"
-                          : "Worker Application"}
+                        {eng.initiated_by === "employer" ||
+                        eng.initiated_by === "client"
+                          ? "Direct Invite"
+                          : "Application"}
                       </span>
                       <span className={`status-pill status-${eng.status}`}>
                         {eng.status.toUpperCase()}
                       </span>
                     </div>
-                    <h3>{eng.job_title}</h3>
+                    <h3>{eng.opportunity_title}</h3>
                     <p className="muted-sm">
-                      {role === "worker"
-                        ? `Employer: ${eng.employer_org || eng.employer_name}`
-                        : `Worker: ${eng.worker_name} (${eng.worker_locality_name})`}
+                      {isCandidateRole
+                        ? `Posted by: ${eng.owner_org || eng.owner_name}`
+                        : `Candidate: ${eng.candidate_name} (${eng.candidate_locality_name})`}
                     </p>
                   </div>
 
                   <div className="wage-badge">
-                    <span>₹{eng.proposed_wage || eng.job_daily_wage}</span>
-                    <small>/day</small>
+                    <span>{eng.opportunity_budget_label}</span>
                   </div>
                 </div>
 
                 <div className="key-cues">
                   <span>
-                    <MapPin size={14} /> {eng.job_locality_name}
+                    <MapPin size={14} /> {eng.locality_name}
                   </span>
-                  <span>Date: {eng.job_work_date}</span>
+                  <span>Start: {eng.opportunity_date}</span>
                 </div>
 
-                {eng.message && <p className="quote-note">&ldquo;{eng.message}&rdquo;</p>}
+                {eng.message && (
+                  <p className="quote-note">&ldquo;{eng.message}&rdquo;</p>
+                )}
 
                 {eng.match_explanation && (
                   <ScoreBreakdown match={eng.match_explanation} />
@@ -141,7 +158,7 @@ export function EngagementsView({ role, engagements, onRefresh, onToast }) {
                     <div className="contact-locked">
                       <Lock size={14} />
                       <span>
-                        Phone numbers stay hidden until the booking is accepted.
+                        Phone numbers remain hidden until accepted.
                       </span>
                     </div>
                   )}
@@ -180,10 +197,11 @@ export function EngagementsView({ role, engagements, onRefresh, onToast }) {
                     </button>
                   )}
 
-                  {eng.status === "accepted" && (
+                  {(eng.status === "accepted" ||
+                    (eng.status === "completed" && !eng.my_review_submitted)) && (
                     <div className="complete-row">
                       <label className="row-gap-sm">
-                        <Star size={14} /> Rating:
+                        <Star size={14} />
                         <select
                           value={rating}
                           onChange={(e) =>
@@ -200,32 +218,38 @@ export function EngagementsView({ role, engagements, onRefresh, onToast }) {
                           ))}
                         </select>
                       </label>
+                      <input
+                        className="review-input"
+                        placeholder="Short review..."
+                        value={commentMap[eng.id] || ""}
+                        onChange={(e) =>
+                          setCommentMap({
+                            ...commentMap,
+                            [eng.id]: e.target.value,
+                          })
+                        }
+                      />
                       <button
                         type="button"
                         className="btn-primary"
                         disabled={busyId === eng.id}
                         onClick={() =>
-                          handleRespond(
-                            eng,
-                            "completed",
-                            role === "employer"
-                              ? { worker_rating: rating }
-                              : { employer_rating: rating }
-                          )
+                          handleRespond(eng, "completed", {
+                            rating,
+                            review_comment: commentMap[eng.id] || undefined,
+                          })
                         }
                       >
-                        Mark Completed
+                        {eng.status === "accepted"
+                          ? "Complete & Review"
+                          : "Submit Review"}
                       </button>
                     </div>
                   )}
 
-                  {eng.status === "completed" && (
-                    <span className="muted-sm">
-                      Work completed{" "}
-                      {eng.worker_rating ? `• Worker rated ${eng.worker_rating}★` : ""}
-                      {eng.employer_rating
-                        ? ` • Employer rated ${eng.employer_rating}★`
-                        : ""}
+                  {eng.status === "completed" && eng.my_review_submitted && (
+                    <span className="verified-tag">
+                      <CheckCircle2 size={14} /> Completed &amp; Reviewed
                     </span>
                   )}
                 </div>

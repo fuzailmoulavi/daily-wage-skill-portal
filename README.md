@@ -1,54 +1,53 @@
-# Local Job & Skill Matching Portal for Daily-Wage Workers
+# Local Worker — Multi-Role Skill-Matching Portal
 
 > **College Mini-Project (CSE / AI&ML)** — Anjuman Institute of Technology and Management, Bhatkal, Karnataka  
 > **Team:** Maviz Ruknuddin (`2AB25CI054`), Mohammed Fuzail (`2AB25CI062`), Maaiz Kattingeri (`2AB25CI049`), Raif Quazi (`2AB25CI064`), Suhaim Abdul Samad (`2AB25CI086`)  
 > **Guide:** Mr. Chinmay, Lecturer
 
-A local-first, mobile-friendly web portal (**Local Worker**) connecting daily-wage workers and local employers (contractors, households, farms, businesses) through structured skills, approximate locality matching, availability, wage compatibility, and explainable recommendations.
+A local-first, mobile-friendly web portal & offline-aware PWA (**Local Worker**) connecting **Daily-Wage Workers**, **Employers**, **Clients / Project Owners**, and **Professionals** (Architects, Civil/Structural Engineers, Contractors) through explainable dual-engine matching, personalized weights, JWT role isolation, and demand forecasting.
 
 ---
 
-## Completed Build Milestones
+## Key Capabilities
 
-- [x] **Step 1 — Scaffolding, Schema, Skill Taxonomy & Seed Data**
-  - Portable SQLite / PostgreSQL-ready schema ([docs/database_schema.md](docs/database_schema.md), `backend/app/db/models.py`, `backend/app/db/schema.sql`)
-  - Shared skill taxonomy (13 skills across Construction, Home Services, Agriculture & Logistics) and 12 Bhatkal-area localities
-  - Idempotent seed & evaluation dataset (`12` workers, `4` employers, `7` jobs, `3` engagements, `5` evaluation cases)
-- [x] **Step 2 — FastAPI Backend & 3-Stage Explainable Matching Engine**
-  - Eligibility filter (mandatory skills, Haversine distance `<= travel_radius_km`, availability status, weekday match, and accepted-booking date conflict check)
-  - Weighted ranking: `Match Score = 0.35S + 0.25L + 0.20A + 0.10E + 0.10W`
-  - Human-readable factor explanations + baseline evaluator (`100%` Top-1 vs. `60%` distance-only baseline across the 5 test scenarios)
-  - Full `pending -> accepted / declined / withdrawn -> completed` engagement lifecycle with consent-gated phone unlocking and ratings
-- [x] **Step 3 — Mobile-First React + Vite UI**
-  - Icon-driven mobile-first UI with sticky mobile bottom nav and desktop tabs
-  - Instant Worker / Employer Demo Switcher + New Profile Registration
-  - Worker Job Discovery, Profile/Availability Editor, Employer Candidate Ranking + Exclusions, Post Job, Notifications, Safety Reporting, and `Match Lab` Evaluation Dashboard
-- [x] **Step 4 — Automated Tests, Live Verification & Startup Script**
-  - Backend unit + FastAPI integration tests (`backend/tests/`, `pytest`)
-  - Production frontend bundle (`vite build`) and one-command local startup script (`start_dev.ps1`)
+- **4 Role-Specific Experiences & JWT RBAC**
+  - Separate role-specific registration/login (`worker`, `employer`, `client`, `professional`) with signed HS256 JWT tokens, server-side role & ownership checks, verification documents, sliding-window rate limits, and audit logs.
+  - 1-click Demo Login (`PIN: 1234`) across all 4 roles for effortless testing and college presentations.
+- **Dual Explainable Matching Engines**
+  - **Daily-Wage Engine (`0.35S + 0.20D + 0.20W + 0.15E + 0.10A`):** Independent hard eligibility checks (skills, radius, availability, weekday, accepted-booking date conflicts) + weighted ranking + plain-English reasons.
+  - **Professional Project Engine (`0.25Q + 0.25Sp + 0.20E + 0.15Pf + 0.05L + 0.05F + 0.05A`):** Enforces mandatory qualifications & licenses before ranking by credentials, specialization, experience, portfolio, location, fee, and availability.
+- **Personalized Matching Mode**
+  - Per-account, per-context weight sliders (validated to `100%`) plus independent hard constraints (`max_distance_km`, `max_daily_wage` / `max_budget`, `verified_only`) and instant reset to defaults.
+- **Intelligence, Evaluation & Demand Forecasting**
+  - Interaction signal logging (`recommendation_logs`, `user_interactions`) and cold-start ML readiness tracking.
+  - **Match Lab:** Compares weighted engines vs. distance-only baselines using Top-1 Accuracy, `Precision@3`, `NDCG@3`, and hard-exclusion accuracy across `8` scenarios (`5` daily-wage + `3` professional).
+  - **Demand Forecast:** Separate Daily-Wage & Professional-Project forecasting using 4-week Moving Average + Holt Exponential Smoothing with 80% uncertainty intervals and holdout MAE.
+- **Low-End Phone Performance & Offline-Aware PWA**
+  - React + TypeScript + Vite with `React.lazy()` code splitting (`89.99 KB` initial gzipped JS `< 150 KB` target), `manifest.webmanifest`, service worker (`sw.js`), skeleton loaders, debounced search, auto-saved job/project drafts, and offline submission queue (`Pending Sync`).
 
 ---
 
 ## Tech Stack
 
-| Layer | Technology | Notes |
-| --- | --- | --- |
-| **Frontend** | React 19 + Vite + Lucide Icons | Mobile-first CSS, icon-driven cards, proxies `/api` to FastAPI |
-| **Backend API** | Python 3.12 + FastAPI + Uvicorn | Pydantic v2 validation, OpenAPI docs at `/docs` |
-| **Data Layer** | SQLAlchemy 2.0 on SQLite (MVP) | Switch `DATABASE_URL` in `backend/.env` for PostgreSQL |
-| **Matching Module** | Pure Python rule-based engine | Transparent eligibility checks + weighted scoring + baseline comparison |
+| Layer | Technology |
+| --- | --- |
+| **Frontend** | React 19 + TypeScript + Vite + Lucide Icons + PWA (`sw.js`) |
+| **Backend API** | Python 3.12 + FastAPI + Pydantic v2 + SQLAlchemy 2.0 |
+| **Security** | PBKDF2-SHA256 passwords + HS256 JWT + RBAC & ownership guards + Audit Logs |
+| **Data Layer** | SQLite (`mini_portal.db` MVP) — PostgreSQL-ready via `DATABASE_URL` |
+| **Matching & Forecasting** | Pure Python dual-engine ranking + Moving Average & Holt Exponential Smoothing |
 
 ---
 
 ## Quick Start
 
-### Option A: One-Command Launch (Windows PowerShell)
+### One-Command Launch (Windows PowerShell)
 ```powershell
 .\start_dev.ps1
 ```
-Then open `http://localhost:5173` (and FastAPI interactive docs at `http://127.0.0.1:8000/docs`).
+Open `http://localhost:5173/` (API docs: `http://127.0.0.1:8000/docs`).
 
-### Option B: Manual Start (Two Terminals)
+### Manual Start (Two Terminals)
 1. **Backend API (`http://127.0.0.1:8000`)**
    ```powershell
    cd backend
@@ -62,69 +61,15 @@ Then open `http://localhost:5173` (and FastAPI interactive docs at `http://127.0
 
 ---
 
-## Running Tests & Evaluation
+## Tests & Verification
 
-- **Backend Automated Tests (`pytest`):**
+- **Backend Unit & RBAC Integration Suite (`11` tests):**
   ```powershell
   cd backend
   .\.venv\Scripts\python.exe -m pytest -v
   ```
-- **Frontend Production Build:**
+- **Frontend TypeScript Check & Production Build:**
   ```powershell
   cd frontend
   npm.cmd run build
   ```
-- **Live Matching Evaluation:** Open the **Match Lab** tab in the UI or call `GET http://127.0.0.1:8000/api/v1/evaluation/compare`.
-
----
-
-## Project Structure
-
-```text
-mini project/
-├── README.md
-├── start_dev.ps1
-├── docs/
-│   ├── architecture.md
-│   └── database_schema.md
-├── backend/
-│   ├── .env.example
-│   ├── requirements.txt
-│   ├── app/
-│   │   ├── main.py
-│   │   ├── core/config.py
-│   │   ├── data/
-│   │   │   ├── taxonomy.json
-│   │   │   ├── localities.json
-│   │   │   └── seed_data.json
-│   │   ├── db/
-│   │   │   ├── base.py
-│   │   │   ├── models.py
-│   │   │   ├── schema.sql
-│   │   │   └── seed.py
-│   │   ├── schemas/portal.py
-│   │   ├── services/matching.py
-│   │   └── api/
-│   │       ├── serializers.py
-│   │       └── routes/
-│   │           ├── reference.py
-│   │           ├── profiles.py
-│   │           ├── jobs.py
-│   │           ├── engagements.py
-│   │           ├── notifications.py
-│   │           ├── reports.py
-│   │           └── evaluation.py
-│   └── tests/
-│       ├── conftest.py
-│       ├── test_matching_engine.py
-│       └── test_api_flow.py
-└── frontend/
-    ├── index.html
-    ├── package.json
-    ├── vite.config.js
-    └── src/
-        ├── App.jsx
-        ├── styles.css
-        ├── api/client.js
-        └── components/
-```
